@@ -1,12 +1,10 @@
 const mongoose = require("mongoose");
+require("dotenv").config({ path: __dirname + "/../.env" });
 
 const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI);
-
-    console.log("✅ MongoDB connected");
-    console.log("📦 Database:", mongoose.connection.name); // 👈 ADD THIS
-
+    console.log("MongoDB Connected");
   } catch (error) {
     console.error("DB error:", error.message);
     process.exit(1);
